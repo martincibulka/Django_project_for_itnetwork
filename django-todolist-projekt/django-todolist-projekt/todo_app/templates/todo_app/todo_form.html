@@ -1,0 +1,19 @@
+{% extends "todo_app/base.html" %}
+
+{% block content %}
+  <h2>
+    {% if object %}
+      Upraviť úlohu
+    {% else %}
+      Pridať úlohu
+    {% endif %}
+  </h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Uložiť zmeny</button>
+    <a href="{% url 'todo_list' %}" class="btn btn-secondary">Späť</a>
+</form>
+
+{% endblock %}
